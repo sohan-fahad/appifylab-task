@@ -15,7 +15,7 @@ export function SearchInput({
       <Input
         type="search"
         className={cn(
-          "w-full border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring",
+          "w-full border border-input bg-background pl-8 pr-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring",
           className
         )}
         {...props}
