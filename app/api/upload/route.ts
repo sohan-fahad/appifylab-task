@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { uploadToR2 } from "@/lib/r2";
 import { getCurrentSession } from "@/lib/session";
 
 const MAX_SIZE_BYTES = 5 * 1024 * 1024;
@@ -29,10 +29,8 @@ export async function POST(request: Request) {
   const extension = file.type.split("/")[1];
   const key = `posts/${session.user.id}/${crypto.randomUUID()}.${extension}`;
 
-  const blob = await put(key, file, {
-    access: "public",
-    addRandomSuffix: false,
-  });
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const url = await uploadToR2(key, buffer, file.type);
 
-  return NextResponse.json({ url: blob.url });
+  return NextResponse.json({ url });
 }
